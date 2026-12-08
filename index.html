@@ -12,6 +12,7 @@
   <style>
     :root {
       color-scheme: dark;
+      /* Dynamic Company Theme Defaults (HomeToGo Purple) */
       --purple: #4D21B7;
       --violet: #7C3AED;
       --indigo: #1E1B4B;
@@ -25,10 +26,65 @@
       --coral: #FF795B;
       --coral-soft: #FFB09E;
       --gradient: linear-gradient(120deg, #4D21B7 0%, #7A37A4 55%, #FF795B 100%);
+      --stat-grad: linear-gradient(135deg, #4D21B7, #7C3AED);
       --stage: #120F33;
+      --stage-glow: #3B1F8F;
+      --spine-grad: linear-gradient(90deg, #160F45 0, #3A1C99 10px, #34198A 100%);
       --head: "Plus Jakarta Sans", "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       --body: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       --flip-ms: 900ms;
+    }
+
+    /* Company Themes */
+    body.theme-hometogo {
+      --purple: #4D21B7;
+      --violet: #7C3AED;
+      --indigo: #1E1B4B;
+      --indigo-2: #2B2468;
+      --lavender: #EDE9FE;
+      --lavender-2: #F5F2FE;
+      --muted-dark: #CFC9F2;
+      --coral: #FF795B;
+      --coral-soft: #FFB09E;
+      --gradient: linear-gradient(120deg, #4D21B7 0%, #7A37A4 55%, #FF795B 100%);
+      --stat-grad: linear-gradient(135deg, #4D21B7, #7C3AED);
+      --stage: #120F33;
+      --stage-glow: #3B1F8F;
+      --spine-grad: linear-gradient(90deg, #160F45 0, #3A1C99 10px, #34198A 100%);
+    }
+
+    body.theme-interhome {
+      --purple: #B91C1C;
+      --violet: #DC2626;
+      --indigo: #3B0D11;
+      --indigo-2: #52141A;
+      --lavender: #FEE2E2;
+      --lavender-2: #FEF2F2;
+      --muted-dark: #FECACA;
+      --coral: #F59E0B;
+      --coral-soft: #FCD34D;
+      --gradient: linear-gradient(120deg, #991B1B 0%, #DC2626 55%, #F59E0B 100%);
+      --stat-grad: linear-gradient(135deg, #991B1B, #DC2626);
+      --stage: #24080B;
+      --stage-glow: #7F1D1D;
+      --spine-grad: linear-gradient(90deg, #2B090C 0, #991B1B 10px, #7F1D1D 100%);
+    }
+
+    body.theme-smoobu {
+      --purple: #0369A1;
+      --violet: #0284C7;
+      --indigo: #0C2340;
+      --indigo-2: #15355E;
+      --lavender: #E0F2FE;
+      --lavender-2: #F0F9FF;
+      --muted-dark: #BAE6FD;
+      --coral: #38BDF8;
+      --coral-soft: #7DD3FC;
+      --gradient: linear-gradient(120deg, #075985 0%, #0284C7 55%, #2DD4BF 100%);
+      --stat-grad: linear-gradient(135deg, #075985, #0284C7);
+      --stage: #07172B;
+      --stage-glow: #0C4A6E;
+      --spine-grad: linear-gradient(90deg, #081A30 0, #0369A1 10px, #075985 100%);
     }
 
     * { box-sizing: border-box; }
@@ -42,14 +98,15 @@
       overflow: hidden;
       font-family: var(--body);
       color: var(--paper);
-      background: radial-gradient(110% 70% at 50% 0%, #3B1F8F 0%, var(--stage) 65%);
+      background: radial-gradient(110% 70% at 50% 0%, var(--stage-glow) 0%, var(--stage) 65%);
       -webkit-font-smoothing: antialiased;
+      transition: background .4s ease;
     }
     body.is-picker { height: auto; min-height: 100svh; overflow: auto; display: block; }
 
     #app { display: contents; }
     a { color: inherit; }
-    button { font-family: inherit; }
+    button, input { font-family: inherit; }
 
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -67,8 +124,8 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
     .brand img { height: 22px; width: auto; }
     .muted { opacity: .75; font-weight: 500; }
-    .topbar-right { display: flex; align-items: center; gap: 12px; }
-    .counter { font-variant-numeric: tabular-nums; opacity: .8; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .counter { font-variant-numeric: tabular-nums; opacity: .8; margin-left: 4px; }
     .switch {
       font-size: 12px; color: var(--paper); cursor: pointer;
       background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22);
@@ -108,7 +165,7 @@
     .book::before, .book::after { content: ""; position: absolute; pointer-events: none; }
     .book::before {
       inset: -8px -11px -8px -6px; z-index: -2; border-radius: 6px 14px 14px 6px;
-      background: linear-gradient(90deg, #160F45 0, #3A1C99 10px, #34198A 100%);
+      background: var(--spine-grad);
       box-shadow: 0 34px 60px -20px rgba(0, 0, 0, .7);
     }
     .book::after {
@@ -203,7 +260,7 @@
     .small-pill { padding: 3px 10px; font-size: 10px !important; margin-bottom: 6px; }
     .grad-bar { display: block; width: 72px; height: 5px; border-radius: 3px; background: var(--gradient); }
 
-    .card { position: relative; border-radius: 16px; padding: 14px 16px; background: #fff; box-shadow: 0 1px 0 rgba(77, 33, 183, .06), 0 6px 16px -10px rgba(30, 27, 75, .25); }
+    .card { position: relative; border-radius: 16px; padding: 14px 16px; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 6px 16px -10px rgba(0, 0, 0, .22); }
     .card.dark { background: var(--indigo); box-shadow: none; }
     .card.dark p { color: var(--muted-dark); }
     .card-deco { position: absolute; right: 10px; top: -14px; width: 54px; height: auto; }
@@ -215,23 +272,17 @@
     }
     .chip.on-dark { background: rgba(255, 255, 255, .12); color: #fff; }
 
-    .facts { display: grid; grid-template-columns: 84px 1fr; gap: 5px 10px; margin: 8px 0 0; font-size: 12px; line-height: 1.35; }
-    .facts dt { font-weight: 700; color: var(--ink); }
-    .facts dd { margin: 0; color: var(--muted); }
-    .facts.on-dark dt { color: #fff; }
-    .facts.on-dark dd { color: var(--muted-dark); }
-
     .note { font-size: 10.5px !important; }
 
     /* ---------- 1 Cover ---------- */
     .p-0, .p-last { padding: 0; }
     .cover-img, .close-img { position: absolute; left: 0; top: 0; width: 100%; height: 370px; object-fit: cover; }
-    .close-img { height: 250px; }
+    .close-img { height: 225px; }
     .cover-shade {
       position: absolute; left: 0; right: 0; top: 180px; height: 192px;
-      background: linear-gradient(to bottom, rgba(30, 27, 75, 0), var(--indigo));
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--indigo));
     }
-    .close-shade { top: 120px; height: 132px; }
+    .close-shade { top: 105px; height: 122px; }
     .logo-white { position: absolute; left: 24px; top: 22px; height: 30px; width: auto; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .35)); }
     .cover-body {
       position: absolute; left: 24px; right: 22px; top: 318px; bottom: 24px;
@@ -258,7 +309,7 @@
 
     /* ---------- 3 Group ---------- */
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stat { border-radius: 14px; padding: 10px 12px; color: #fff; background: linear-gradient(135deg, #4D21B7, #7C3AED); }
+    .stat { border-radius: 14px; padding: 10px 12px; color: #fff; background: var(--stat-grad); }
     .stat.s3 { background: var(--gradient); }
     .stat b { display: block; font-family: var(--head); font-size: 22px; line-height: 1.05; font-weight: 800; }
     .stat span { display: block; font-size: 10.5px; line-height: 1.3; opacity: .9; margin-top: 2px; }
@@ -289,36 +340,26 @@
     .more-line { display: flex; align-items: center; gap: 6px; margin-top: 10px !important; font-size: 11px !important; font-weight: 600; color: var(--purple) !important; }
 
     /* ---------- 5 HomeToGo Originals ---------- */
-    .orig-hero { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; }
-    .orig-hero img { width: 112px; height: auto; }
-    .orig-hero p { font-size: 12px; }
-    .orig { padding: 12px 14px; }
-    .orig .logo-tile { position: static; float: left; margin: 0 10px 0 0; width: 38px; height: 38px; background: var(--lavender-2); }
-    .orig h3 { font-size: 15px; }
-    .since { font-size: 10.5px !important; }
-    .orig-facts { clear: both; list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .orig-facts li {
-      background: var(--lavender-2); border-radius: 10px; padding: 7px 8px;
-      font-family: var(--head); font-weight: 700; font-size: 11px; line-height: 1.25; color: var(--purple);
-    }
-    .works { padding-right: 76px; }
-    .works .card-deco { top: auto; bottom: 8px; width: 56px; }
-    .works p:not(.label) { font-size: 11.5px; }
-
-    /* ---------- 6 Team ---------- */
-    .team-photo { width: 100%; height: 96px; object-fit: cover; border-radius: 14px; flex: none; }
-    .company { padding-top: 16px; }
-    .company p:not(.label) { font-size: 11.5px; }
+    .p-4 { gap: 9px; }
+    .orig-hero { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; }
+    .orig-hero img { width: 96px; height: auto; }
+    .orig-hero p { font-size: 11.5px; line-height: 1.35; }
+    .orig { padding: 10px 12px; }
     .logo-tile {
-      position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border-radius: 10px; background: #fff;
+      width: 34px; height: 34px; border-radius: 10px; background: var(--lavender-2);
       display: grid; place-items: center; overflow: hidden;
     }
-    .logo-tile img { width: 26px; height: 26px; object-fit: contain; }
-    .logo-tile.wide { width: 62px; }
-    .logo-tile.wide img { width: 50px; height: auto; }
-    .company h3 { padding-right: 70px; }
+    .logo-tile img { width: 24px; height: 24px; object-fit: contain; }
+    .orig .logo-tile { float: left; margin: 0 10px 0 0; }
+    .orig h3 { font-size: 14px; }
+    .since { font-size: 10px !important; }
+    .orig-facts { clear: both; list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .orig-facts li {
+      background: var(--lavender-2); border-radius: 9px; padding: 6px 7px;
+      font-family: var(--head); font-weight: 700; font-size: 10.5px; line-height: 1.2; color: var(--purple);
+    }
 
-    /* ---------- 7 Principles ---------- */
+    /* ---------- 6 Principles (formerly 7) ---------- */
     .lp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .lp-list li {
       display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: center;
@@ -329,25 +370,38 @@
     .lp-list p { font-size: 11px !important; line-height: 1.3 !important; }
     .p-6 .note { margin-top: auto; }
 
-    /* ---------- 8 Process ---------- */
-    .next { padding-right: 16px; }
-    .next .card-deco { width: 48px; top: -12px; }
-    .next .facts { grid-template-columns: 56px 1fr; font-size: 11.5px; }
-    .adjust { margin-top: 8px !important; font-size: 10.5px !important; color: var(--coral-soft) !important; line-height: 1.35 !important; }
-    .steps { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-    .step { display: flex; gap: 10px; align-items: center; }
-    .step b { display: block; font-family: var(--head); font-size: 12px; color: var(--ink); }
-    .step div > span { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+    /* ---------- 7 Process (formerly 8 - spread over full page) ---------- */
+    .p-7 { justify-content: space-between; }
+    .steps-full {
+      list-style: none; margin: 4px 0; padding: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      flex: 1; gap: 10px;
+    }
+    .steps-full .step {
+      display: flex; gap: 12px; align-items: center;
+      background: #fff; border-radius: 14px; padding: 11px 14px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, .05), 0 4px 12px -8px rgba(0, 0, 0, .18);
+    }
+    .steps-full .step.now {
+      border: 1.5px solid var(--coral);
+      background: var(--lavender-2);
+    }
+    .steps-full .step b { display: block; font-family: var(--head); font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .steps-full .step div > span { display: block; font-size: 11px; color: var(--muted); line-height: 1.35; }
     .marker {
-      flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
-      font-family: var(--head); font-weight: 800; font-size: 11px;
+      flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      font-family: var(--head); font-weight: 800; font-size: 12px;
       border: 2px solid var(--purple); color: var(--purple); background: #fff;
     }
-    .marker .icon { width: 13px; height: 13px; }
+    .marker .icon { width: 14px; height: 14px; }
     .step.done .marker { background: var(--purple); color: #fff; }
     .step.now .marker { background: var(--coral); border-color: var(--coral); color: var(--indigo); }
+    .adjust-note {
+      font-size: 11px !important; color: var(--purple) !important; font-weight: 500; line-height: 1.35 !important;
+      margin-top: 2px !important;
+    }
 
-    /* ---------- 9 Prepare ---------- */
+    /* ---------- 8 Prepare (formerly 9) ---------- */
     .tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .tips li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; background: #fff; border-radius: 14px; padding: 11px 12px 11px 10px; }
     .num {
@@ -359,50 +413,80 @@
     .callout { margin-top: auto; }
     .callout p:not(.label) { color: #fff !important; font-size: 12px; }
 
-    /* ---------- 10 Offer ---------- */
-    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .tile { background: var(--lavender-2); border-radius: 13px; padding: 10px 10px 11px; }
-    .tile-ico {
-      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; margin-bottom: 6px;
-      background: var(--lavender); color: var(--purple); font-size: 15px;
-    }
-    .tile-ico.warm { background: #FFE6DF; color: #D24F33; }
-    .tile h3 { font-size: 12px; margin-bottom: 2px; }
-    .tile p { font-size: 10.5px !important; line-height: 1.33 !important; }
-    .p-9 .note { margin-top: auto; }
-
-    /* ---------- 11 Close ---------- */
+    /* ---------- 9 Close (Personal Message) ---------- */
     .close-body {
-      position: absolute; left: 24px; right: 22px; top: 214px; bottom: 22px;
-      display: flex; flex-direction: column; gap: 12px;
+      position: absolute; left: 24px; right: 22px; top: 194px; bottom: 22px;
+      display: flex; flex-direction: column; gap: 11px;
     }
-    .close-body h2 { font-size: 23px; color: #fff; }
-    .contact-card { background: var(--indigo-2); box-shadow: none; }
-    .contact-card h3 { color: #fff; margin-bottom: 6px; }
-    .contact-card p { font-size: 11.5px; }
-    .contact { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px !important; font-size: 13px !important; color: #fff !important; }
-    .contact b { font-family: var(--head); }
+    .close-body h2 { font-size: 21px; color: #fff; }
+    .personal-msg { font-size: 12px !important; line-height: 1.45 !important; color: var(--muted-dark) !important; }
+    .contact-card { background: var(--indigo-2); box-shadow: none; padding: 13px 15px; }
+    .contact-card h3 { color: #fff; margin-bottom: 5px; font-size: 13px; }
+    .contact-card p { font-size: 11px; }
+    .recruiter-box {
+      display: flex; align-items: center; gap: 10px;
+      margin: 8px 0; padding: 8px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, .08);
+    }
+    .recruiter-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .recruiter-info b { font-family: var(--head); font-size: 12.5px; color: #fff; }
+    .recruiter-info a { font-size: 11px; color: var(--coral-soft); text-decoration: underline; word-break: break-all; }
     .close-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
     .close-foot img { height: 26px; width: auto; }
 
-    /* ---------- Picker ---------- */
+    /* ---------- Picker & Customizer ---------- */
     .picker {
       width: min(920px, 100%); margin: 0 auto;
-      padding: 40px max(20px, env(safe-area-inset-right)) 56px max(20px, env(safe-area-inset-left));
+      padding: 36px max(20px, env(safe-area-inset-right)) 56px max(20px, env(safe-area-inset-left));
     }
-    .picker-logo { height: 34px; width: auto; display: block; margin-bottom: 26px; }
-    .picker h1 { font-family: var(--head); font-weight: 800; font-size: clamp(30px, 6vw, 48px); line-height: 1.05; margin: 0 0 12px; }
-    .picker p { font-size: 16px; color: var(--muted-dark); margin: 0 0 8px; }
-    .pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 26px 0; }
+    .picker-logo { height: 34px; width: auto; display: block; margin-bottom: 22px; }
+    .picker h1 { font-family: var(--head); font-weight: 800; font-size: clamp(28px, 5.5vw, 44px); line-height: 1.05; margin: 0 0 10px; }
+    .picker p { font-size: 15px; color: var(--muted-dark); margin: 0 0 8px; }
+
+    .customizer-panel {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 20px 0 24px;
+    }
+    .customizer-panel h2 {
+      font-family: var(--head); font-size: 14px; font-weight: 700; margin: 0 0 12px; color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .custom-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--coral-soft); }
+    .field input {
+      background: rgba(15, 10, 35, .55);
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 13.5px;
+    }
+    .field input::placeholder { color: rgba(255, 255, 255, .4); }
+    .field input:focus { outline: none; border-color: var(--coral); }
+
+    .pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
     .pick {
       display: block; width: 100%; padding: 0; text-align: left; cursor: pointer; color: inherit;
       background: var(--indigo-2); border-radius: 16px; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .12); transition: transform .2s;
+      border: 2px solid rgba(255, 255, 255, .12); transition: transform .2s, border-color .2s;
     }
     .pick:hover { transform: translateY(-3px); }
+    .pick[data-pick="hometogo"]:hover { border-color: #8B5CF6; }
+    .pick[data-pick="interhome"]:hover { border-color: #EF4444; }
+    .pick[data-pick="smoobu"]:hover { border-color: #0EA5E9; }
     .pick img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
     .pick span { display: block; padding: 12px 14px 4px; font-family: var(--head); font-weight: 800; font-size: 18px; }
     .pick small { display: block; padding: 0 14px 14px; font-size: 12.5px; color: var(--muted-dark); }
+
+    .badge-color {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle;
+    }
 
     @media (max-width: 600px) {
       .topbar { font-size: 12px; }
@@ -434,125 +518,173 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-hometogo">
   <div id="app"></div>
 
   <script>
     const SRC_BASE = "https://mareabs.github.io/Candidate-Pack/assets/img";
 
-    // Helper: loads exact asset from mareabs.github.io/Candidate-Pack/assets/img/ with no-referrer
-    // and falls back to local assets/img/ if you upload them to your own repo
     function imgTag(relPath, cls = "", alt = "", extra = "") {
       return `<img referrerpolicy="no-referrer" class="${cls}" src="${SRC_BASE}/${relPath}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/${relPath}';}" alt="${alt}" ${extra}>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     const COMPANIES = {
       hometogo: {
         name: "HomeToGo",
+        themeColor: "#120F33",
+        dotColor: "#7C3AED",
         tagline: "B2C Marketplace & Central Tech · Berlin",
         coverImg: "cabin-dunes.jpg",
-        tileLogo: "brand/htg-dark.png",
-        tileWide: true,
-        p6Title: "HomeToGo, Berlin",
-        p6Desc: "Home to the Group’s marketplace and many central teams, from Product and Engineering to Finance and People.",
-        p6Office: "Berlin",
-        p6Lang: "English",
-        p9Try: "Plan a trip on HomeToGo or browse the app. Note one thing you liked and one you’d change.",
-        offerTitle: "Life at HomeToGo",
-        tiles: [
-          { h: "Flexible hybrid", p: "Up to 50% remote, with up to 63 days abroad in the EU and UK." },
-          { h: "Time off", p: "27 vacation days to start, rising with tenure to 32.", warm: true },
-          { h: "Pay and equity", p: "Market-aligned salary, plus stock options for eligible roles." },
-          { h: "AI tools", p: "Google Workspace, Slack AI, Claude, Copilot and our own agents." },
-          { h: "Learning", p: "German classes, masterclasses and cross-team mentoring.", warm: true },
-          { h: "Wellbeing", p: "Mental health support and subsidized sports memberships.", warm: true },
-          { h: "Getting around", p: "Deutschland-Ticket subsidy and bike leasing." },
-          { h: "Moving to Berlin", p: "Visa sponsorship and relocation support for international hires.", warm: true }
-        ]
+        p9Try: "Plan a trip on HomeToGo or browse the app. Note one thing you liked and one you’d change."
       },
       interhome: {
         name: "Interhome",
+        themeColor: "#24080B",
+        dotColor: "#DC2626",
         tagline: "Full-Service Holiday Homes · Zurich & 120+ Hubs",
         coverImg: "villa-sea.jpg",
-        tileLogo: "brand/logo-interhome.png",
-        tileWide: false,
-        p6Title: "Interhome, Zurich & Hubs",
-        p6Desc: "Europe’s leading holiday home specialist with 60+ years of heritage, caring for 70,000+ homes across 20+ countries.",
-        p6Office: "Glattbrugg (Zurich) & Local",
-        p6Lang: "English, German & Local",
-        p9Try: "Browse Interhome.com and explore how guests and homeowners experience full-service stays.",
-        offerTitle: "Life at Interhome",
-        tiles: [
-          { h: "Hybrid & local", p: "Flexible hybrid work at HQ paired with local destination teams." },
-          { h: "Holiday perks", p: "Generous employee discounts on 70,000+ Interhome properties.", warm: true },
-          { h: "Swiss & EU package", p: "Competitive pay, strong pension plans, and social benefits." },
-          { h: "AI & digital tools", p: "Modern cloud workspace and Group-wide AI productivity tools." },
-          { h: "Group mobility", p: "Career pathways across Interhome, HomeToGo, and Smoobu.", warm: true },
-          { h: "Learning & growth", p: "Language courses, hospitality training, and leadership programs.", warm: true },
-          { h: "Commuter support", p: "Public transport subsidies and modern office facilities." },
-          { h: "European network", p: "Collaborate daily with colleagues across 120+ local offices.", warm: true }
-        ]
+        p9Try: "Browse Interhome.com and explore how guests and homeowners experience full-service stays."
       },
       smoobu: {
         name: "Smoobu",
+        themeColor: "#07172B",
+        dotColor: "#0284C7",
         tagline: "All-in-One Vacation Rental SaaS · Berlin",
         coverImg: "reading-room.jpg",
-        tileLogo: "brand/htg-dark.png",
-        tileWide: true,
-        p6Title: "Smoobu, Berlin",
-        p6Desc: "The all-in-one vacation rental software empowering independent hosts and agencies to synchronize calendars and scale direct bookings.",
-        p6Office: "Berlin & Hybrid",
-        p6Lang: "English (multi-market)",
-        p9Try: "Explore Smoobu.com or test a free trial to see how hosts manage calendars and direct bookings.",
-        offerTitle: "Life at Smoobu",
-        tiles: [
-          { h: "SaaS agility", p: "Fast-moving product & customer teams with high ownership." },
-          { h: "Flexible hybrid", p: "Hybrid work from our Berlin hub plus workation options abroad.", warm: true },
-          { h: "Time off", p: "Generous annual vacation allowance growing with your tenure." },
-          { h: "AI-first workflow", p: "Full access to modern AI coding, support, and productivity tools." },
-          { h: "Learning budget", p: "Dedicated resources for SaaS conferences, courses, and languages.", warm: true },
-          { h: "Wellbeing", p: "Subsidized sports memberships and mental health resources.", warm: true },
-          { h: "Getting around", p: "Deutschland-Ticket subsidy and bike leasing options." },
-          { h: "Travel discounts", p: "Exclusive employee stay discounts across HomeToGo Group.", warm: true }
-        ]
+        p9Try: "Explore Smoobu.com or test a free trial to see how hosts manage calendars and direct bookings."
       }
     };
+
+    // Personalization state (persisted in URL params & session)
+    const state = {
+      candidateName: "",
+      recruiterName: "",
+      recruiterEmail: ""
+    };
+
+    function loadStateFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      state.candidateName = (params.get("candidate") || "").trim();
+      state.recruiterName = (params.get("recruiter") || "").trim();
+      state.recruiterEmail = (params.get("email") || "").trim();
+    }
+
+    function syncUrl(companyKey) {
+      const url = new URL(window.location.href);
+      if (companyKey) {
+        url.searchParams.set("e", companyKey);
+      } else {
+        url.searchParams.delete("e");
+      }
+      if (state.candidateName) url.searchParams.set("candidate", state.candidateName);
+      else url.searchParams.delete("candidate");
+
+      if (state.recruiterName) url.searchParams.set("recruiter", state.recruiterName);
+      else url.searchParams.delete("recruiter");
+
+      if (state.recruiterEmail) url.searchParams.set("email", state.recruiterEmail);
+      else url.searchParams.delete("email");
+
+      history.replaceState(null, "", url.toString());
+    }
+
+    function setTheme(key) {
+      document.body.classList.remove("theme-hometogo", "theme-interhome", "theme-smoobu");
+      const validKey = COMPANIES[key] ? key : "hometogo";
+      document.body.classList.add(`theme-${validKey}`);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", COMPANIES[validKey].themeColor);
+    }
 
     const app = document.getElementById("app");
     let current = 0;
     let pageEls = [];
 
     function renderPicker() {
+      setTheme("hometogo");
       document.body.classList.add("is-picker");
       document.title = "Candidate pack · HomeToGo Group";
       app.innerHTML = `
         <div class="picker">
           ${imgTag("brand/htg-white.png", "picker-logo", "HomeToGo")}
           <p class="eyebrow on-dark">HomeToGo Group · Candidate Pack</p>
-          <h1>Choose your company</h1>
-          <p>Select the company you’re interviewing with to open your tailored candidate booklet.</p>
+          <h1>Customize & choose your company</h1>
+          <p>Personalize the booklet below, then select a company to open it.</p>
+
+          <div class="customizer-panel">
+            <h2>Personalization details <span style="font-size:11px;font-weight:500;opacity:.75;">Saved automatically in the page link</span></h2>
+            <div class="custom-grid">
+              <div class="field">
+                <label for="inpCandidate">Candidate Name</label>
+                <input id="inpCandidate" type="text" placeholder="e.g. Alex" value="${escapeHtml(state.candidateName)}" />
+              </div>
+              <div class="field">
+                <label for="inpRecruiter">Recruiter Name</label>
+                <input id="inpRecruiter" type="text" placeholder="e.g. Sarah Meyer" value="${escapeHtml(state.recruiterName)}" />
+              </div>
+              <div class="field">
+                <label for="inpEmail">Recruiter Email</label>
+                <input id="inpEmail" type="email" placeholder="e.g. sarah.meyer@hometogo.com" value="${escapeHtml(state.recruiterEmail)}" />
+              </div>
+            </div>
+          </div>
+
           <div class="pick-grid">
             ${Object.entries(COMPANIES).map(([key, c]) => `
               <button class="pick" data-pick="${key}">
                 ${imgTag(c.coverImg, "", c.name)}
-                <span>${c.name}</span>
+                <span><i class="badge-color" style="background:${c.dotColor};"></i>${c.name}</span>
                 <small>${c.tagline}</small>
               </button>
             `).join("")}
           </div>
-          <p style="font-size:13px;opacity:.8;">Tip: Link directly to any company using <code>#hometogo</code>, <code>#interhome</code>, or <code>#smoobu</code>.</p>
         </div>
       `;
+
+      const inpCandidate = document.getElementById("inpCandidate");
+      const inpRecruiter = document.getElementById("inpRecruiter");
+      const inpEmail = document.getElementById("inpEmail");
+
+      const updateInputs = () => {
+        state.candidateName = inpCandidate.value.trim();
+        state.recruiterName = inpRecruiter.value.trim();
+        state.recruiterEmail = inpEmail.value.trim();
+        syncUrl("");
+      };
+
+      inpCandidate.addEventListener("input", updateInputs);
+      inpRecruiter.addEventListener("input", updateInputs);
+      inpEmail.addEventListener("input", updateInputs);
+
       app.querySelectorAll("[data-pick]").forEach(btn => {
         btn.onclick = () => {
+          updateInputs();
           const key = btn.dataset.pick;
-          history.replaceState(null, "", `#${key}`);
+          syncUrl(key);
           renderBook(key);
         };
       });
     }
 
     function buildPages(c) {
+      const candFirst = state.candidateName ? escapeHtml(state.candidateName) : "";
+      const greeting = candFirst ? `Hello ${candFirst},` : "Hello there,";
+      const recName = state.recruiterName ? escapeHtml(state.recruiterName) : "Your recruiter";
+      const recEmail = state.recruiterEmail ? escapeHtml(state.recruiterEmail) : "";
+      const recInitial = state.recruiterName ? escapeHtml(state.recruiterName.charAt(0).toUpperCase()) : "";
+
+      const avatarInner = recInitial
+        ? recInitial
+        : `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.5 2.6 3.5 6"/></svg>`;
+
       return [
         // 1 Cover
         `<div class="pg tone-dark p-0">
@@ -560,7 +692,7 @@
           <div class="cover-shade"></div>
           ${imgTag("brand/htg-white.png", "logo-white", "HomeToGo")}
           <div class="cover-body">
-            <p class="eyebrow on-dark">Candidate pack · ${c.name}</p>
+            <p class="eyebrow on-dark">Candidate pack · ${c.name}${candFirst ? ` · Prepared for ${candFirst}` : ""}</p>
             <h1>You’re through to the next round.</h1>
             <p class="lead">Everything you need for your conversation with the hiring manager, in one place.</p>
             <div class="cover-foot">
@@ -570,17 +702,17 @@
           </div>
         </div>`,
 
-        // 2 Welcome
+        // 2 Welcome (Personalized Candidate & Recruiter)
         `<div class="pg tone-light p-1">
           ${imgTag("reading-room.jpg", "band")}
           <div class="welcome-body">
-            <p class="eyebrow">A note from your recruiter</p>
-            <h2>Hello there,</h2>
-            <p>Thank you for your time in our first conversation. We enjoyed it, and we’d like you to meet the hiring manager, who leads the team you’d join.</p>
-            <p>This pack covers who we are, how the next steps work and what helps people do well. None of it is a test. Skim what you know, and send me any question that comes up.</p>
+            <p class="eyebrow">A note from ${state.recruiterName ? recName : "your recruiter"}</p>
+            <h2>${greeting}</h2>
+            <p>Thank you for your time in our first conversation. We enjoyed getting to know you, and we’d love for you to meet the hiring manager who leads the team you’d join.</p>
+            <p>This pack covers who we are, how the next steps work and what helps people do well. None of it is a test—skim what you know, and reach out if any question comes up.</p>
             <div class="signature">
-              <span class="avatar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.5 2.6 3.5 6"/></svg></span>
-              <span><b>Your recruiter</b><small>Talent Acquisition, HomeToGo Group</small></span>
+              <span class="avatar">${avatarInner}</span>
+              <span><b>${recName}</b><small>Talent Acquisition, ${c.name}</small></span>
             </div>
           </div>
           ${imgTag("icons/hearts.png", "i3d welcome-deco")}
@@ -648,7 +780,7 @@
           <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>4</span></footer>
         </div>`,
 
-        // 5 Originals
+        // 5 Originals (timwork styled identically to Interhome & Kraushaar)
         `<div class="pg tone-light p-4">
           <header class="pg-head">
             <p class="eyebrow">Who we are · HomeToGo Originals</p>
@@ -656,7 +788,7 @@
           </header>
           <div class="orig-hero">
             ${imgTag("brand/originals-badges.png", "", "HomeToGo Originals badges for Interhome and Kraushaar")}
-            <p>Our property management companies care for holiday homes on behalf of their owners, from the first booking to the last clean.</p>
+            <p>Our property management and service companies care for holiday homes on behalf of their owners, from booking to upkeep.</p>
           </div>
           <section class="card orig">
             <span class="logo-tile">${imgTag("brand/logo-interhome.png")}</span>
@@ -670,37 +802,16 @@
             <p class="since">Since 1974 · Baltic coast</p>
             <ul class="orig-facts"><li>About 1,700 homes</li><li>9 locations</li><li>Germany</li></ul>
           </section>
-          <section class="card dark works">
-            ${imgTag("icons/house.png", "i3d card-deco")}
-            <p class="label">HomeToGo Works</p>
+          <section class="card orig">
+            <span class="logo-tile">${imgTag("icons/house.png")}</span>
             <h3>timwork</h3>
-            <p>Cleaning, laundry and upkeep for holiday homes on the Baltic coast.</p>
+            <p class="since">HomeToGo Works · Baltic coast</p>
+            <ul class="orig-facts"><li>Cleaning & care</li><li>Laundry service</li><li>On-site upkeep</li></ul>
           </section>
           <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>5</span></footer>
         </div>`,
 
-        // 6 Company & Team
-        `<div class="pg tone-light p-5">
-          <header class="pg-head">
-            <p class="eyebrow">Where you’d work · ${c.name}</p>
-            <h2>Your company and your team</h2>
-          </header>
-          ${imgTag(c.coverImg, "team-photo")}
-          <section class="card dark company">
-            <span class="logo-tile ${c.tileWide ? "wide" : ""}">${imgTag(c.tileLogo)}</span>
-            <p class="label">The company</p>
-            <h3>${c.p6Title}</h3>
-            <p>${c.p6Desc}</p>
-            <dl class="facts on-dark"><dt>Office</dt><dd>${c.p6Office}</dd><dt>Language</dt><dd>${c.p6Lang}</dd></dl>
-          </section>
-          <section class="card team">
-            <p class="label">Your future team</p>
-            <p>Your recruiter will tell you who you’ll meet and why the role is open.</p>
-          </section>
-          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>6</span></footer>
-        </div>`,
-
-        // 7 Leadership Principles
+        // 6 Leadership Principles (Page 6 removed, so this is now Page 6)
         `<div class="pg tone-lav p-6">
           <header class="pg-head">
             <p class="eyebrow">How we work · Every Group company</p>
@@ -717,38 +828,46 @@
             <li>${imgTag("icons/robot.png", "i3d")}<div><h3>Lead with AI</h3><p>Use AI every day and stay curious about it.</p></div></li>
           </ul>
           <p class="note">We ask about real situations that show some of these. No need to memorize them: think of examples.</p>
-          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>7</span></footer>
+          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>6</span></footer>
         </div>`,
 
-        // 8 Interview Journey
+        // 7 Interview Journey (Blue box removed, spread across full page)
         `<div class="pg tone-light p-7">
           <header class="pg-head">
             <p class="eyebrow">What happens next</p>
             <h2>Your interview journey</h2>
           </header>
-          <section class="card dark next">
-            ${imgTag("icons/flag.png", "i3d card-deco")}
-            <p class="pill small-pill">Up next</p>
-            <h3>Hiring manager interview</h3>
-            <dl class="facts on-dark">
-              <dt>With</dt><dd>In your invitation</dd>
-              <dt>Length</dt><dd>In your invitation</dd>
-              <dt>Focus</dt><dd>Your experience, how you’d tackle the role and your questions.</dd>
-            </dl>
-            <p class="adjust">Need extra time, a different format or other support? Tell your recruiter. It won’t count against you.</p>
-          </section>
-          <ol class="steps">
-            <li class="step done"><span class="marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Recruiter conversation</b><span>Done. Thanks for your time.</span></div></li>
-            <li class="step now"><span class="marker">2</span><div><b>Hiring manager interview</b><span>You are here.</span></div></li>
-            <li class="step"><span class="marker">3</span><div><b>Skills round</b><span>A case study or task, briefed in advance.</span></div></li>
-            <li class="step"><span class="marker">4</span><div><b>Team conversations</b><span>Meet future peers and close partners.</span></div></li>
-            <li class="step"><span class="marker">5</span><div><b>Bar Raiser (senior roles)</b><span>A values conversation outside the team.</span></div></li>
-            <li class="step"><span class="marker">6</span><div><b>Decision</b><span>Your recruiter will share the timeline.</span></div></li>
+          <ol class="steps-full">
+            <li class="step done">
+              <span class="marker"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+              <div><b>Recruiter conversation</b><span>Done. Thanks for your time.</span></div>
+            </li>
+            <li class="step now">
+              <span class="marker">2</span>
+              <div><b>Hiring manager interview · Up next</b><span>Your experience, how you’d tackle the role, and your questions.</span></div>
+            </li>
+            <li class="step">
+              <span class="marker">3</span>
+              <div><b>Skills round</b><span>A practical case study or task, briefed well in advance.</span></div>
+            </li>
+            <li class="step">
+              <span class="marker">4</span>
+              <div><b>Team conversations</b><span>Meet future peers and close cross-functional partners.</span></div>
+            </li>
+            <li class="step">
+              <span class="marker">5</span>
+              <div><b>Bar Raiser (senior roles)</b><span>A values and culture conversation outside the immediate team.</span></div>
+            </li>
+            <li class="step">
+              <span class="marker">6</span>
+              <div><b>Decision & offer</b><span>${state.recruiterName ? recName : "Your recruiter"} will share feedback and next steps promptly.</span></div>
+            </li>
           </ol>
-          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>8</span></footer>
+          <p class="adjust-note">Need extra time, a different format or accommodations? Let ${state.recruiterName ? recName : "your recruiter"} know—it never counts against you.</p>
+          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>7</span></footer>
         </div>`,
 
-        // 9 Four things that help
+        // 8 Four things that help
         `<div class="pg tone-lav p-8">
           <header class="pg-head">
             ${imgTag("icons/rocket.png", "i3d head-deco")}
@@ -765,40 +884,30 @@
             <p class="label">What we don’t expect</p>
             <p>Memorized figures, insider jargon or perfect answers. If you need a moment to think, take it.</p>
           </section>
-          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>9</span></footer>
+          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>8</span></footer>
         </div>`,
 
-        // 10 Offer
-        `<div class="pg tone-light p-9">
-          <header class="pg-head">
-            ${imgTag("icons/plant.png", "i3d head-deco")}
-            <p class="eyebrow">What we offer · ${c.name}</p>
-            <h2>${c.offerTitle}</h2>
-          </header>
-          <div class="tiles">
-            ${c.tiles.map(t => `
-              <div class="tile">
-                <span class="tile-ico ${t.warm ? "warm" : ""}">✦</span>
-                <h3>${t.h}</h3>
-                <p>${t.p}</p>
-              </div>
-            `).join("")}
-          </div>
-          <p class="note">Plus dog-friendly offices and travel discounts. Some benefits depend on role and contract.</p>
-          <footer class="folio"><span>HomeToGo Group · ${c.name}</span><span>10</span></footer>
-        </div>`,
-
-        // 11 Close
+        // 9 Close (Personal message with recruiter name & email)
         `<div class="pg tone-dark p-0 p-last">
           ${imgTag("villa-sea.jpg", "close-img")}
           <div class="cover-shade close-shade"></div>
           <div class="close-body">
             <p class="eyebrow on-dark">Before you go</p>
-            <h2>Good luck. We’re looking forward to meeting you.</h2>
+            <h2>${candFirst ? `Good luck, ${candFirst}!` : "Good luck!"} We’re excited to meet you.</h2>
+            <p class="personal-msg">${candFirst ? `${candFirst}, thank` : "Thank"} you again for exploring a future with ${c.name}. We’re rooting for you and looking forward to our next conversation.</p>
             <section class="card contact-card">
               <h3>Questions before your interview?</h3>
-              <p class="contact">Reply to your recruiter’s last email.</p>
-              <p>Nothing is too small to ask: logistics, the format, or who you’ll meet.</p>
+              <p>Nothing is too small to ask—logistics, the format, or who you’ll meet. Reach out anytime:</p>
+              <div class="recruiter-box">
+                <span class="avatar" style="width:32px;height:32px;font-size:13px;">${avatarInner}</span>
+                <div class="recruiter-info">
+                  <b>${recName}</b>
+                  ${recEmail
+                    ? `<a href="mailto:${recEmail}">${recEmail}</a>`
+                    : `<span style="font-size:11px;color:var(--muted-dark);">Reply directly to your recruiter’s last email</span>`}
+                </div>
+              </div>
+              <p style="font-size:10.5px;opacity:.85;">Warmly, ${recName} & the ${c.name} hiring team</p>
             </section>
             <div class="close-foot">
               ${imgTag("brand/htg-white.png", "", "HomeToGo")}
@@ -810,9 +919,11 @@
     }
 
     function renderBook(key) {
-      const c = COMPANIES[key] || COMPANIES.hometogo;
+      const validKey = COMPANIES[key] ? key : "hometogo";
+      const c = COMPANIES[validKey];
+      setTheme(validKey);
       document.body.classList.remove("is-picker");
-      document.title = `Candidate pack · ${c.name}`;
+      document.title = `Candidate pack · ${c.name}${state.candidateName ? ` · ${state.candidateName}` : ""}`;
       const pagesHtml = buildPages(c);
       const total = pagesHtml.length;
 
@@ -820,7 +931,7 @@
         <header class="topbar">
           <span class="brand">${imgTag("brand/htg-white.png", "", "HomeToGo")}<span class="muted">${c.name}</span></span>
           <span class="topbar-right">
-            <button class="switch" type="button" id="switchBtn">All companies</button>
+            <button class="switch" type="button" id="switchBtn">Customize / Switch</button>
             <span class="counter" id="counter">1 / ${total}</span>
           </span>
         </header>
@@ -887,7 +998,7 @@
       }
 
       document.getElementById("switchBtn").onclick = () => {
-        history.replaceState(null, "", window.location.pathname);
+        syncUrl("");
         renderPicker();
       };
       document.getElementById("prev").onclick = () => goTo(current - 1);
@@ -915,6 +1026,7 @@
       if (e.key === "ArrowLeft") document.getElementById("prev")?.click();
     });
 
+    loadStateFromUrl();
     const params = new URLSearchParams(window.location.search);
     const paramKey = (params.get("e") || window.location.hash.replace("#", "")).toLowerCase();
     if (COMPANIES[paramKey]) {
