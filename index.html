@@ -12,7 +12,6 @@
   <style>
     :root {
       color-scheme: dark;
-      /* Dynamic Company Theme Defaults (HomeToGo Purple) */
       --purple: #4D21B7;
       --violet: #7C3AED;
       --indigo: #1E1B4B;
@@ -32,7 +31,7 @@
       --spine-grad: linear-gradient(90deg, #160F45 0, #3A1C99 10px, #34198A 100%);
       --head: "Plus Jakarta Sans", "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       --body: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      --flip-ms: 900ms;
+      --flip-ms: 750ms;
     }
 
     /* Company Themes */
@@ -108,10 +107,6 @@
     a { color: inherit; }
     button, input { font-family: inherit; }
 
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-    }
     :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
 
     /* ---------- Top bar and controls ---------- */
@@ -161,51 +156,113 @@
     .dot.on { width: 36px; }
     .dot.on::before { width: 24px; background: var(--gradient); }
 
-    /* ---------- The book ---------- */
+    /* ---------- Single-Page Realistic Book ---------- */
 
-    .stage { display: grid; place-items: center; padding: 14px 16px 6px; min-height: 0; }
+    .stage { display: grid; place-items: center; padding: 14px 16px 6px; min-height: 0; overflow: hidden; }
     .book { position: relative; z-index: 0; --s: 1; }
 
+    /* Hardcover board & spine binding */
     .book::before, .book::after { content: ""; position: absolute; pointer-events: none; }
     .book::before {
-      inset: -8px -11px -8px -6px; z-index: -2; border-radius: 6px 14px 14px 6px;
+      inset: -8px -11px -8px -8px; z-index: -2; border-radius: 6px 14px 14px 6px;
       background: var(--spine-grad);
-      box-shadow: 0 34px 60px -20px rgba(0, 0, 0, .7);
+      box-shadow: 0 34px 60px -20px rgba(0, 0, 0, .75);
     }
+    /* Realistic stacked paper edge on the right */
     .book::after {
       top: 3px; bottom: 3px; right: -6px; width: 8px; z-index: -1; border-radius: 0 5px 5px 0;
       background: repeating-linear-gradient(to right, #F7F4FE 0 1px, #CDC4EA 1px 2px);
     }
 
-    .pages { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 0% 50%; }
-
-    .page {
-      position: absolute; inset: 0;
-      transform-origin: 0 50%; transform-style: preserve-3d;
-      transition: transform var(--flip-ms) cubic-bezier(.45, .05, .2, 1), opacity .25s ease;
+    /* 3D perspective stage anchored to the left spine */
+    .pages {
+      position: absolute;
+      inset: 0;
+      perspective: 1800px;
+      perspective-origin: 0% 50%;
     }
-    .page.flipped { transform: rotateY(-180deg); pointer-events: none; }
-    .page.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* Every sheet pivots smoothly around its left edge like a real paper page */
+    .page {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0% 50%;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition:
+        transform var(--flip-ms) cubic-bezier(.645, .045, .355, 1),
+        opacity 180ms ease calc(var(--flip-ms) - 180ms);
+    }
+
+    /* Flipped sheet swings open to the left and fades smoothly as it passes 90deg */
+    .page.flipped {
+      transform: rotateY(-172deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Resting off-screen turned pages stay hidden cleanly */
+    .page.gone {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .no-anim, .no-anim * { transition: none !important; }
 
     .face {
-      position: absolute; inset: 0; overflow: hidden;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       border-radius: 2px 10px 10px 2px;
-      box-shadow: 0 1px 2px rgba(20, 11, 48, .18);
+      box-shadow: 0 2px 6px rgba(20, 11, 48, .22);
     }
+
     .front { background: var(--paper); }
+
+    /* Left-hand spine crease shadow */
     .front::before {
-      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7%; z-index: 5; pointer-events: none;
-      background: linear-gradient(to right, rgba(20, 11, 48, .26), rgba(20, 11, 48, .07) 45%, rgba(20, 11, 48, 0));
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 24px;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(15, 10, 40, .28), rgba(15, 10, 40, .08) 45%, rgba(15, 10, 40, 0));
     }
+
+    /* Dynamic page-curl highlight and shadow while turning */
     .front::after {
-      content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none;
-      background: linear-gradient(to right, rgba(20, 11, 48, 0) 30%, rgba(20, 11, 48, .45));
-      opacity: 0; transition: opacity var(--flip-ms);
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      background: linear-gradient(
+        to right,
+        rgba(15, 10, 40, 0) 20%,
+        rgba(255, 255, 255, .18) 55%,
+        rgba(15, 10, 40, .42) 100%
+      );
+      opacity: 0;
+      transition: opacity var(--flip-ms) ease;
     }
     .page.flipped .front::after { opacity: 1; }
-    .back { transform: rotateY(180deg); background: linear-gradient(to left, #F1EDFC, #D8CFF0); }
+
+    /* Real paper back face visible as the page lifts past 90 degrees */
+    .back {
+      transform: rotateY(180deg);
+      background: linear-gradient(to left, #F6F3FD 0%, #E6DFF7 88%, #CFC5EA 100%);
+      box-shadow: inset -14px 0 24px -10px rgba(15, 10, 40, .25);
+    }
+
+    /* Cast shadow onto the next page underneath while a sheet is turning */
+    .page.under-shadow .front::after {
+      background: linear-gradient(to right, rgba(15, 10, 40, .35) 0%, rgba(15, 10, 40, 0) 65%);
+      opacity: 1;
+    }
 
     .canvas {
       position: absolute; left: 0; top: 0; width: 360px; height: 640px;
@@ -456,7 +513,7 @@
     }
     .customizer-panel h2 {
       font-family: var(--head); font-size: 14px; font-weight: 700; margin: 0 0 12px; color: #fff;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
     }
     .custom-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
@@ -579,7 +636,6 @@
       state.candidateName = (params.get("candidate") || "").trim();
       state.recruiterName = (params.get("recruiter") || "").trim();
       state.recruiterEmail = (params.get("email") || "").trim();
-      // Admin mode is active when opening the root page without ?e= or explicitly with ?admin=1
       state.isAdmin = !params.has("e") || params.get("admin") === "1";
     }
 
@@ -624,7 +680,7 @@
           <p>Enter the details below, then select a company to preview and copy the view-only candidate link.</p>
 
           <div class="customizer-panel">
-            <h2>Personalization details <span style="font-size:11px;font-weight:500;opacity:.75;">Candidates will only see their finished booklet</span></h2>
+            <h2>Personalization details <span style="font-size:11px;font-weight:500;opacity:.75;">Candidates only see their finished view-only booklet</span></h2>
             <div class="custom-grid">
               <div class="field">
                 <label for="inpCandidate">Candidate Name</label>
@@ -987,26 +1043,32 @@
         book.style.setProperty("--s", s);
       }
 
-      function update(instant = false) {
+      function update(instant = false, prevIdx = current) {
         if (flipTimer) {
           clearTimeout(flipTimer);
           flipTimer = null;
         }
         if (instant) document.body.classList.add("no-anim");
 
+        const turningSheet = prevIdx < current ? current - 1 : (prevIdx > current ? current : -1);
+
         pageEls.forEach((p, i) => {
           const isFlipped = i < current;
           p.classList.toggle("flipped", isFlipped);
+          p.classList.toggle("under-shadow", !instant && i === current);
 
           if (instant) {
-            p.classList.toggle("gone", i < current - 1);
-            p.style.zIndex = isFlipped ? (i + 1) : (total - i);
+            p.classList.toggle("gone", i < current);
+            p.style.zIndex = total - i;
           } else {
-            // Keep adjacent flipping pages visible and properly stacked during the full 900ms flip
-            if (i === current || i === current - 1) {
+            // Keep the turning page on top during the entire 750ms flip so every page turns identically
+            if (i === turningSheet) {
               p.classList.remove("gone");
-              p.style.zIndex = total + 2 - Math.abs(i - current);
-            } else if (i < current - 1) {
+              p.style.zIndex = total + 5;
+            } else if (i === current) {
+              p.classList.remove("gone");
+              p.style.zIndex = total + 2;
+            } else if (i < current) {
               p.style.zIndex = i + 1;
             } else {
               p.classList.remove("gone");
@@ -1018,10 +1080,11 @@
         if (!instant) {
           flipTimer = setTimeout(() => {
             pageEls.forEach((p, i) => {
-              p.classList.toggle("gone", i < current - 1);
-              p.style.zIndex = i < current ? (i + 1) : (total - i);
+              p.classList.remove("under-shadow");
+              p.classList.toggle("gone", i < current);
+              p.style.zIndex = total - i;
             });
-          }, 920);
+          }, 760);
         }
 
         document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("on", i === current));
@@ -1035,8 +1098,11 @@
       }
 
       function goTo(idx) {
-        current = Math.max(0, Math.min(total - 1, idx));
-        update(false);
+        const nextIdx = Math.max(0, Math.min(total - 1, idx));
+        if (nextIdx === current) return;
+        const prevIdx = current;
+        current = nextIdx;
+        update(false, prevIdx);
       }
 
       if (state.isAdmin) {
